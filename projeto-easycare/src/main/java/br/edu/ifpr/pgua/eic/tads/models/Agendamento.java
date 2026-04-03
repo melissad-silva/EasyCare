@@ -1,82 +1,86 @@
 package br.edu.ifpr.pgua.eic.tads.models;
 
-import java.sql.Date;
-
-import kotlin.contracts.ReturnsNotNull;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Agendamento {
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    private static final DateTimeFormatter INPUT_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
+
     private int idAgendamento;
-    private Paciente idpaciente;
-    private Date data; //mudar para data e hora
-    private String medico;
-    private String crm;
-    private String descricao;
+    private Paciente paciente;
+    private LocalDateTime horario;
+    private Medico medico;
+    private String observacao;
+    private boolean cancelado;
 
     public Agendamento() {
-        this.data = null;
     }
 
-    public Agendamento(int idAgendamento, Paciente idpaciente, Date data, String medico, 
-                        String crm, String descricao) {
-
+    public Agendamento(int idAgendamento, Paciente paciente, LocalDateTime horario, Medico medico,
+            String observacao, boolean cancelado) {
         this.idAgendamento = idAgendamento;
-        this.idpaciente = idpaciente;
-        this.data = data;
+        this.paciente = paciente;
+        this.horario = horario;
         this.medico = medico;
-        this.crm = crm;
-        this.descricao = descricao;
+        this.observacao = observacao;
+        this.cancelado = cancelado;
     }
-
-    //Getters
 
     public int getIdAgendamento() {
         return idAgendamento;
     }
 
-    public Paciente getIdpaciente() {
-        return idpaciente;
+    public Paciente getPaciente() {
+        return paciente;
     }
 
-    public Date getData() {
-        return data;
+    public LocalDateTime getHorario() {
+        return horario;
     }
 
-    public String getMedico() {
+    public String getHorarioFormatado() {
+        return horario == null ? "" : horario.format(FORMATTER);
+    }
+
+    public String getHorarioInputFormatado() {
+        return horario == null ? "" : horario.format(INPUT_FORMATTER);
+    }
+
+    public Medico getMedico() {
         return medico;
     }
 
-    public String getCrm() {
-        return crm;
+    public String getObservacao() {
+        return observacao;
     }
 
-    public String getDescricao() {
-        return descricao;
+    public boolean isCancelado() {
+        return cancelado;
     }
 
-    //Setters
-
-    public void setIdAgendamento() {
+    public void setIdAgendamento(int idAgendamento) {
         this.idAgendamento = idAgendamento;
     }
 
-    public void setIdpaciente() {
-        this.idpaciente = idpaciente;
+    public void setPaciente(Paciente paciente) {
+        this.paciente = paciente;
     }
 
-    public void setData() {
-        this.data = data;
+    public void setHorario(LocalDateTime horario) {
+        this.horario = horario;
     }
 
-    public void setMedico() {
+    public void setMedico(Medico medico) {
         this.medico = medico;
     }
 
-    public void setCrm() {
-        this.crm = crm;
+    public void setObservacao(String observacao) {
+        this.observacao = observacao;
     }
 
-    public void setDescricao() {
-        this.descricao = descricao;
+    public void setCancelado(boolean cancelado) {
+        this.cancelado = cancelado;
     }
 
 }

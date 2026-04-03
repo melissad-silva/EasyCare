@@ -1,7 +1,5 @@
 package br.edu.ifpr.pgua.eic.tads.models;
 
-import io.javalin.http.sse.Emitter;
-
 public class Paciente {
     private int idPaciente;
     private String nome;
@@ -9,28 +7,23 @@ public class Paciente {
     private String email;
     private String endereco;
 
-    //Construtor vazio
     public Paciente() {
     }
 
-    //Construtor vizualição no sistema
     public Paciente(String nome, String telefone, String email) {
         this.nome = nome;
         this.telefone = telefone;
         this.email = email;
     }
 
-    //Construtor de cadastro
     public Paciente(int idPaciente, String nome, String telefone, String email, String endereco) {
         this.idPaciente = idPaciente;
         this.nome = nome;
         this.telefone = telefone;
         this.email = email;
         this.endereco = endereco;
-
     }
 
-    //Getters
     public int getIdPaciente() {
         return idPaciente;
     }
@@ -51,25 +44,23 @@ public class Paciente {
         return endereco;
     }
 
-    //Setters
-
-    public void setIdPaciente() {
+    public void setIdPaciente(int idPaciente) {
         this.idPaciente = idPaciente;
     }
 
-    public void setNome() {
+    public void setNome(String nome) {
         this.nome = nome;
     }
 
-    public void setTelefone() {
+    public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
 
-    public void setEmail() {
+    public void setEmail(String email) {
         this.email = email;
     }
 
-    public void setEndereco() {
+    public void setEndereco(String endereco) {
         this.endereco = endereco;
     }
 

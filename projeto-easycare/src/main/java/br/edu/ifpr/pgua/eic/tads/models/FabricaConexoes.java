@@ -1,50 +1,43 @@
 package br.edu.ifpr.pgua.eic.tads.models;
-import br.edu.ifpr.pgua.eic.tads.utils.Env;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class FabricaConexoes {
+import br.edu.ifpr.pgua.eic.tads.utils.Env;
 
-    private static int MAX_CONNECTIONS = 5;
-    private final String URL_DB;
-    private final String DB_NAME;
-    private final String USER;
-    private final String PASSWORD;
-    private final String CON_STRING;
+public final class FabricaConexoes {
 
-    private Connection[] conexoes;
+    private static final FabricaConexoes instance = new FabricaConexoes();
 
-    private static FabricaConexoes instance;
+    private final String url;
+    private final String user;
+    private final String password;
 
     private FabricaConexoes() {
-        conexoes = new Connection[MAX_CONNECTIONS];
-        // carregar dados de conexão do .env
-        URL_DB = Env.get("DB_URL");
-        DB_NAME = Env.get("DB_NAME");
-        CON_STRING = URL_DB + "/" + DB_NAME + "?useSSL=false&serverTimezone=UTC";
-        USER = Env.get("DB_USER");
-        PASSWORD = Env.get("DB_PASSWORD");
+        this.url = buildJdbcUrl();
+        this.user = Env.get("DB_USER");
+        this.password = Env.get("DB_PASSWORD");
     }
 
     public static FabricaConexoes getInstance() {
-        if (instance != null) {
-            return instance;
-        }
-        instance = new FabricaConexoes();
         return instance;
     }
 
     public Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(url, user, password);
+    }
 
-        for (int i = 0; i < MAX_CONNECTIONS; i++) {
-            if (instance.conexoes[i] == null || instance.conexoes[i].isClosed()) {
-                instance.conexoes[i] = DriverManager.getConnection(CON_STRING, USER, PASSWORD);
-                return instance.conexoes[i];
-            }
+    private String buildJdbcUrl() {
+        String baseUrl = stripTrailingSlash(Env.get("DB_URL"));
+        String dbName = Env.get("DB_NAME");
+        return baseUrl + "/" + dbName + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo";
+    }
+
+    private String stripTrailingSlash(String value) {
+        if (value.endsWith("/")) {
+            return value.substring(0, value.length() - 1);
         }
-        throw new SQLException("Máximo de conexões");
+        return value;
     }
 }
-
