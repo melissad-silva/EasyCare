@@ -12,7 +12,7 @@
             <a class="navbar-brand" href="/">EasyCare</a>
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="/">Inicio</a>
-                <a class="nav-link" href="/agenda">Agenda</a>
+                <a class="nav-link" href="/pacientes/login">Login</a>
             </div>
         </div>
     </nav>
@@ -69,6 +69,8 @@
 
                             <#if modoEdicao?? && modoEdicao>
                                 <a class="btn btn-outline-secondary w-100 mt-2" href="/agenda">Voltar para agenda</a>
+                            <#else>
+                                <a class="btn btn-outline-secondary w-100 mt-2" href="/pacientes/login">Ja tenho login</a>
                             </#if>
                         </form>
                     </div>

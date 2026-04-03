@@ -24,7 +24,8 @@ public class AgendaController {
         return ctx -> {
             Paciente paciente = obterPacienteLogado(ctx);
             if (paciente == null) {
-                ctx.redirect("/pacientes/cadastro");
+                ctx.sessionAttribute("erro", "Faca login para consultar sua agenda.");
+                ctx.redirect("/pacientes/login");
                 return;
             }
 
@@ -44,7 +45,8 @@ public class AgendaController {
         return ctx -> {
             Paciente paciente = obterPacienteLogado(ctx);
             if (paciente == null) {
-                ctx.redirect("/pacientes/cadastro");
+                ctx.sessionAttribute("erro", "Faca login para consultar sua agenda.");
+                ctx.redirect("/pacientes/login");
                 return;
             }
 
@@ -82,7 +84,8 @@ public class AgendaController {
         return ctx -> {
             Paciente paciente = obterPacienteLogado(ctx);
             if (paciente == null) {
-                ctx.redirect("/pacientes/cadastro");
+                ctx.sessionAttribute("erro", "Faca login para consultar sua agenda.");
+                ctx.redirect("/pacientes/login");
                 return;
             }
 
@@ -131,7 +134,8 @@ public class AgendaController {
         return ctx -> {
             Paciente paciente = obterPacienteLogado(ctx);
             if (paciente == null) {
-                ctx.redirect("/pacientes/cadastro");
+                ctx.sessionAttribute("erro", "Faca login para consultar sua agenda.");
+                ctx.redirect("/pacientes/login");
                 return;
             }
 
@@ -159,7 +163,8 @@ public class AgendaController {
         return ctx -> {
             Paciente paciente = obterPacienteLogado(ctx);
             if (paciente == null) {
-                ctx.redirect("/pacientes/cadastro");
+                ctx.sessionAttribute("erro", "Faca login para consultar sua agenda.");
+                ctx.redirect("/pacientes/login");
                 return;
             }
 

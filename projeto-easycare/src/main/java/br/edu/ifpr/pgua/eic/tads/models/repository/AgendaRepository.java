@@ -54,6 +54,55 @@ public class AgendaRepository {
         }
     }
 
+    public Paciente buscarPacientePorEmail(String email) {
+        String sql = """
+                SELECT id_paciente, nome, telefone, email, endereco
+                FROM pacientes
+                WHERE LOWER(email) = LOWER(?)
+                """;
+
+        try (Connection connection = fabricaConexoes.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, email);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return mapPaciente(resultSet);
+                }
+            }
+
+            return null;
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao buscar paciente por email no banco de dados.", e);
+        }
+    }
+
+    public Paciente autenticarPaciente(String email, String telefone) {
+        String sql = """
+                SELECT id_paciente, nome, telefone, email, endereco
+                FROM pacientes
+                WHERE LOWER(email) = LOWER(?) AND telefone = ?
+                """;
+
+        try (Connection connection = fabricaConexoes.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, email);
+            statement.setString(2, telefone);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return mapPaciente(resultSet);
+                }
+            }
+
+            return null;
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao autenticar paciente no banco de dados.", e);
+        }
+    }
+
     public Paciente atualizarPaciente(int idPaciente, String nome, String telefone, String email, String endereco) {
         String sql = """
                 UPDATE pacientes
@@ -280,6 +329,15 @@ public class AgendaRepository {
                 resultSet.getInt("id_medico"),
                 resultSet.getString("nome"),
                 resultSet.getString("especialidade"));
+    }
+
+    private Paciente mapPaciente(ResultSet resultSet) throws SQLException {
+        return new Paciente(
+                resultSet.getInt("id_paciente"),
+                resultSet.getString("nome"),
+                resultSet.getString("telefone"),
+                resultSet.getString("email"),
+                resultSet.getString("endereco"));
     }
 
     private Agendamento mapAgendamento(ResultSet resultSet) throws SQLException {
