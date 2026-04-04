@@ -5,6 +5,7 @@ import java.util.Map;
 
 import br.edu.ifpr.pgua.eic.tads.models.Paciente;
 import br.edu.ifpr.pgua.eic.tads.models.repository.AgendaRepository;
+import br.edu.ifpr.pgua.eic.tads.utils.SenhaUtils;
 import io.javalin.http.Context;
 import io.javalin.http.Handler;
 
@@ -74,9 +75,23 @@ public class PacienteController {
             String telefone = valorSeguro(ctx.formParam("telefone"));
             String email = normalizarEmail(ctx.formParam("email"));
             String endereco = valorSeguro(ctx.formParam("endereco"));
+            String senha = valorSeguro(ctx.formParam("senha"));
+            String confirmarSenha = valorSeguro(ctx.formParam("confirmarSenha"));
 
-            if (nome.isEmpty() || telefone.isEmpty() || email.isEmpty()) {
-                ctx.sessionAttribute("erro", "Nome, telefone e email sao obrigatorios.");
+            if (nome.isEmpty() || telefone.isEmpty() || email.isEmpty() || senha.isEmpty() || confirmarSenha.isEmpty()) {
+                ctx.sessionAttribute("erro", "Nome, telefone, email e senha sao obrigatorios.");
+                ctx.redirect("/pacientes/cadastro");
+                return;
+            }
+
+            if (!senha.equals(confirmarSenha)) {
+                ctx.sessionAttribute("erro", "A confirmacao da senha nao confere.");
+                ctx.redirect("/pacientes/cadastro");
+                return;
+            }
+
+            if (!SenhaUtils.senhaValida(senha)) {
+                ctx.sessionAttribute("erro", "A senha deve ter pelo menos 6 caracteres.");
                 ctx.redirect("/pacientes/cadastro");
                 return;
             }
@@ -88,7 +103,8 @@ public class PacienteController {
                 return;
             }
 
-            Paciente paciente = agendaRepository.cadastrarPaciente(nome, telefone, email, endereco);
+            Paciente paciente = agendaRepository.cadastrarPaciente(
+                    nome, telefone, email, endereco, SenhaUtils.hashSenha(senha));
             ctx.sessionAttribute("paciente", paciente);
             ctx.sessionAttribute("sucesso", "Cadastro realizado com sucesso.");
             ctx.redirect("/agenda");
@@ -98,16 +114,16 @@ public class PacienteController {
     public Handler postLogin() {
         return ctx -> {
             String email = normalizarEmail(ctx.formParam("email"));
-            String telefone = valorSeguro(ctx.formParam("telefone"));
+            String senha = valorSeguro(ctx.formParam("senha"));
 
-            if (email.isEmpty() || telefone.isEmpty()) {
-                ctx.sessionAttribute("erro", "Informe email e telefone para acessar sua agenda.");
+            if (email.isEmpty() || senha.isEmpty()) {
+                ctx.sessionAttribute("erro", "Informe email e senha para acessar sua agenda.");
                 ctx.sessionAttribute("emailLogin", email);
                 ctx.redirect("/pacientes/login");
                 return;
             }
 
-            Paciente paciente = agendaRepository.autenticarPaciente(email, telefone);
+            Paciente paciente = agendaRepository.autenticarPaciente(email, SenhaUtils.hashSenha(senha));
             if (paciente == null) {
                 ctx.sessionAttribute("erro", "Paciente nao encontrado. Confira os dados ou realize o autocadastro.");
                 ctx.sessionAttribute("emailLogin", email);
@@ -134,6 +150,8 @@ public class PacienteController {
             String telefone = valorSeguro(ctx.formParam("telefone"));
             String email = normalizarEmail(ctx.formParam("email"));
             String endereco = valorSeguro(ctx.formParam("endereco"));
+            String senha = valorSeguro(ctx.formParam("senha"));
+            String confirmarSenha = valorSeguro(ctx.formParam("confirmarSenha"));
 
             if (nome.isEmpty() || telefone.isEmpty() || email.isEmpty()) {
                 ctx.sessionAttribute("erro", "Nome, telefone e email sao obrigatorios.");
@@ -148,8 +166,25 @@ public class PacienteController {
                 return;
             }
 
+            String senhaHash = null;
+            if (!senha.isEmpty() || !confirmarSenha.isEmpty()) {
+                if (!senha.equals(confirmarSenha)) {
+                    ctx.sessionAttribute("erro", "A confirmacao da senha nao confere.");
+                    ctx.redirect("/pacientes/editar");
+                    return;
+                }
+
+                if (!SenhaUtils.senhaValida(senha)) {
+                    ctx.sessionAttribute("erro", "A nova senha deve ter pelo menos 6 caracteres.");
+                    ctx.redirect("/pacientes/editar");
+                    return;
+                }
+
+                senhaHash = SenhaUtils.hashSenha(senha);
+            }
+
             Paciente pacienteAtualizado = agendaRepository.atualizarPaciente(
-                    pacienteAtual.getIdPaciente(), nome, telefone, email, endereco);
+                    pacienteAtual.getIdPaciente(), nome, telefone, email, endereco, senhaHash);
 
             if (pacienteAtualizado == null) {
                 ctx.sessionAttribute("erro", "Nao foi possivel atualizar o cadastro do paciente.");

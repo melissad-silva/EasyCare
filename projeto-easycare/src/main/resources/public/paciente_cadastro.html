@@ -55,6 +55,29 @@
                             </div>
 
                             <div class="mb-3">
+                                <label class="form-label" for="senha">
+                                    <#if modoEdicao?? && modoEdicao>
+                                        Nova senha
+                                    <#else>
+                                        Senha
+                                    </#if>
+                                </label>
+                                <input class="form-control" type="password" id="senha" name="senha" <#if !(modoEdicao?? && modoEdicao)>required</#if>>
+                                <div class="form-text">
+                                    <#if modoEdicao?? && modoEdicao>
+                                        Preencha somente se desejar alterar a senha atual.
+                                    <#else>
+                                        A senha deve ter pelo menos 6 caracteres.
+                                    </#if>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="confirmarSenha">Confirmar senha</label>
+                                <input class="form-control" type="password" id="confirmarSenha" name="confirmarSenha" <#if !(modoEdicao?? && modoEdicao)>required</#if>>
+                            </div>
+
+                            <div class="mb-3">
                                 <label class="form-label" for="endereco">Endereco</label>
                                 <input class="form-control" type="text" id="endereco" name="endereco" value="${(paciente.endereco)!''}">
                             </div>

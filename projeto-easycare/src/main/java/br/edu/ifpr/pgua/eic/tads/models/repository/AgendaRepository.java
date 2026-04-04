@@ -27,10 +27,10 @@ public class AgendaRepository {
         this.fabricaConexoes = fabricaConexoes;
     }
 
-    public Paciente cadastrarPaciente(String nome, String telefone, String email, String endereco) {
+    public Paciente cadastrarPaciente(String nome, String telefone, String email, String endereco, String senhaHash) {
         String sql = """
-                INSERT INTO pacientes (nome, telefone, email, endereco)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO pacientes (nome, telefone, email, senha_hash, endereco)
+                VALUES (?, ?, ?, ?, ?)
                 """;
 
         try (Connection connection = fabricaConexoes.getConnection();
@@ -39,7 +39,8 @@ public class AgendaRepository {
             statement.setString(1, nome);
             statement.setString(2, telefone);
             statement.setString(3, email);
-            statement.setString(4, endereco);
+            statement.setString(4, senhaHash);
+            statement.setString(5, endereco);
             statement.executeUpdate();
 
             try (ResultSet keys = statement.getGeneratedKeys()) {
@@ -78,18 +79,18 @@ public class AgendaRepository {
         }
     }
 
-    public Paciente autenticarPaciente(String email, String telefone) {
+    public Paciente autenticarPaciente(String email, String senhaHash) {
         String sql = """
                 SELECT id_paciente, nome, telefone, email, endereco
                 FROM pacientes
-                WHERE LOWER(email) = LOWER(?) AND telefone = ?
+                WHERE LOWER(email) = LOWER(?) AND senha_hash = ?
                 """;
 
         try (Connection connection = fabricaConexoes.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, email);
-            statement.setString(2, telefone);
+            statement.setString(2, senhaHash);
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
@@ -103,21 +104,33 @@ public class AgendaRepository {
         }
     }
 
-    public Paciente atualizarPaciente(int idPaciente, String nome, String telefone, String email, String endereco) {
-        String sql = """
+    public Paciente atualizarPaciente(int idPaciente, String nome, String telefone, String email,
+                                      String endereco, String senhaHash) {
+        String sqlSemSenha = """
                 UPDATE pacientes
                 SET nome = ?, telefone = ?, email = ?, endereco = ?
                 WHERE id_paciente = ?
                 """;
+        String sqlComSenha = """
+                UPDATE pacientes
+                SET nome = ?, telefone = ?, email = ?, endereco = ?, senha_hash = ?
+                WHERE id_paciente = ?
+                """;
 
         try (Connection connection = fabricaConexoes.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+             PreparedStatement statement = connection.prepareStatement(
+                     senhaHash == null ? sqlSemSenha : sqlComSenha)) {
 
             statement.setString(1, nome);
             statement.setString(2, telefone);
             statement.setString(3, email);
             statement.setString(4, endereco);
-            statement.setInt(5, idPaciente);
+            if (senhaHash == null) {
+                statement.setInt(5, idPaciente);
+            } else {
+                statement.setString(5, senhaHash);
+                statement.setInt(6, idPaciente);
+            }
 
             if (statement.executeUpdate() == 0) {
                 return null;

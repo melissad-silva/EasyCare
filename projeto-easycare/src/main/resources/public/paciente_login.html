@@ -25,7 +25,7 @@
                         <h4 class="mb-0">Entrar para consultar agenda</h4>
                     </div>
                     <div class="card-body">
-                        <p class="text-muted">Use o email e o telefone informados no seu cadastro para acessar sua agenda.</p>
+                        <p class="text-muted">Use o email e a senha cadastrados para acessar sua agenda.</p>
 
                         <#if sucesso?? && sucesso?has_content>
                             <div class="alert alert-success">${sucesso}</div>
@@ -41,8 +41,8 @@
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label" for="telefone">Telefone</label>
-                                <input class="form-control" type="text" id="telefone" name="telefone" required>
+                                <label class="form-label" for="senha">Senha</label>
+                                <input class="form-control" type="password" id="senha" name="senha" required>
                             </div>
 
                             <button class="btn btn-primary w-100" type="submit">Entrar e ver agenda</button>
