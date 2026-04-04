@@ -23,7 +23,8 @@
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
                     <li class="nav-item"><a class="nav-link" href="/agenda">Agenda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/pacientes/cadastro">Cadastro</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/pacientes/login">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/pacientes/cadastro">Auto cadastro</a></li>
                     <#if paciente??>
                         <li class="nav-item"><a class="nav-link text-warning" href="/logout">Sair</a></li>
                     </#if>
@@ -36,10 +37,10 @@
             <div class="col-lg-7">
                 <span class="badge text-bg-success mb-3">Sistema Simples de Consultas Medicas EasyCare</span>
                 <h1 class="display-5 fw-bold">Agende e cancele consultas em poucos cliques</h1>
-                <p class="lead text-secondary">O paciente se auto cadastra, escolhe medico e especialidade pre-cadastrados e acompanha sua agenda no mesmo painel.</p>
+                <p class="lead text-secondary">Quem ainda nao tem acesso faz o auto cadastro. Quem ja possui login entra com seus dados para consultar a agenda e gerenciar consultas.</p>
                 <div class="d-flex gap-2 flex-wrap">
-                    <a href="/pacientes/cadastro" class="btn btn-primary btn-lg">Auto cadastro do Paciente</a>
-                    <a href="/agenda" class="btn btn-outline-primary btn-lg">Abrir agenda</a>
+                    <a href="/pacientes/login" class="btn btn-primary btn-lg">Entrar para ver agenda</a>
+                    <a href="/pacientes/cadastro" class="btn btn-outline-primary btn-lg">Auto cadastro do Paciente</a>
                 </div>
             </div>
             <div class="col-lg-5">
@@ -47,11 +48,11 @@
                     <div class="card-body p-4">
                         <h5 class="card-title">Fluxo do EasyCare</h5>
                         <ol class="mb-0">
-                            <li>Paciente realiza auto cadastro</li>
-                            <li>Escolhe medico e especialidade</li>
-                            <li>Cria agendamento por data e hora</li>
+                            <li>Novo paciente realiza auto cadastro</li>
+                            <li>Paciente ja cadastrado faz login</li>
+                            <li>Consulta sua agenda e escolhe medico</li>
+                            <li>Cria ou atualiza agendamentos</li>
                             <li>Cancela horarios quando necessario</li>
-                            <li>Visualiza lista completa de agendas</li>
                         </ol>
                     </div>
                 </div>

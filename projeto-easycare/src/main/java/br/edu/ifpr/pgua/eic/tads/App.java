@@ -21,6 +21,8 @@ public class App {
 
         app.get("/pacientes/cadastro", pacienteController.getCadastro());
         app.post("/pacientes/cadastro", pacienteController.postCadastro());
+        app.get("/pacientes/login", pacienteController.getLogin());
+        app.post("/pacientes/login", pacienteController.postLogin());
         app.get("/pacientes/editar", pacienteController.getEdicao());
         app.post("/pacientes/editar", pacienteController.postEdicao());
 
